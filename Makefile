@@ -68,7 +68,7 @@ check-refs:
 IMG = clj-book1
 IMG_SYS = ${IMG}:ubuntu
 IMG_RUN = ${IMG}:build
-
+USERNAME = igrishaev
 
 docker-build-ubuntu:
 	docker build --no-cache -t ${IMG_SYS} -f Dockerfile.ubuntu .
@@ -80,6 +80,14 @@ docker-build-image:
 
 docker-build-images: docker-build-ubuntu docker-build-image
 
+docker-login:
+	docker login -u ${USERNAME}
+
+docker-push:
+	docker tag ${IMG_SYS} ${USERNAME}/${IMG_SYS}
+	docker tag ${IMG_RUN} ${USERNAME}/${IMG_RUN}
+	docker push ${USERNAME}/${IMG_SYS}
+	docker push ${USERNAME}/${IMG_RUN}
 
 DOCKER_RUN = \
 	docker run -it --rm \
