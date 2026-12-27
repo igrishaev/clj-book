@@ -99,8 +99,8 @@ DOCKER_RUN = \
 
 DOCKER_DRAFT = ${DOCKER_RUN} --env-file=ENV_DRAFT
 
-MAKE_BUILD = ${IMG_RUN} make build
-MAKE_DRAFT = ${IMG_RUN} make draft
+MAKE_BUILD = ${USERNAME}/${IMG_RUN} make build
+MAKE_DRAFT = ${USERNAME}/${IMG_RUN} make draft
 
 
 #
